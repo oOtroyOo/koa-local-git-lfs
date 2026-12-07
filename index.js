@@ -14,7 +14,7 @@ parser.add_argument('-d', '--dir', { required: true, help: "Local folder Path" }
 parser.add_argument('-r', '--route', { required: false, help: "Url Relative path, default (host:)/lfs" });
 
 
-const args = parser.parse_args();
+const [args] = parser.parse_known_args();
 
 const app = new Koa();
 app.use(async (ctx, next) => {
